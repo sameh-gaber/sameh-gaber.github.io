@@ -322,7 +322,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
   .hero .bg video{display:none}
 }
 
-/* ---------- hero reel: two film strips running past a lime playhead ---------- */
+/* ---------- hero reel: two film strips ---------- */
 .reel-wrap{position:absolute;right:clamp(120px,9vw,170px);top:140px;bottom:170px;width:clamp(250px,23vw,350px);z-index:2;opacity:0;animation:reelIn 1.4s .7s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes reelIn{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:none}}
 .reel{position:absolute;inset:-6% 0;display:flex;gap:16px;transform:rotate(-7deg);-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
@@ -344,9 +344,6 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
 .rc .tc{position:absolute;left:8px;top:7px;font-size:10px;letter-spacing:.06em;color:var(--lime);background:rgba(10,10,12,.7);padding:2px 6px;font-variant-numeric:tabular-nums}
 .rc .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:12px;line-height:1.25;color:var(--ivory,#F4F2EB);background:linear-gradient(transparent,rgba(8,8,10,.85));opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s cubic-bezier(.2,.7,.2,1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rc:hover .cap,.rc:focus-visible .cap{opacity:1;transform:none}
-.playhead{position:absolute;left:-22px;right:-22px;top:50%;height:2px;background:var(--lime);box-shadow:0 0 18px var(--lime);pointer-events:none;z-index:3}
-.playhead::before{content:"";position:absolute;left:0;top:50%;width:12px;height:14px;transform:translateY(-50%);background:var(--lime);clip-path:polygon(0 0,100% 50%,0 100%)}
-.playhead span{position:absolute;right:0;bottom:8px;font-size:10px;letter-spacing:.06em;color:var(--graphite,#141416);background:var(--lime);padding:2px 6px;font-variant-numeric:tabular-nums}
 @media (max-width:1000px){.reel-wrap{display:none}}
 @media (prefers-reduced-motion:reduce){.strip .track{animation:none}.reel-wrap{animation:none;opacity:1}}
 </style>
@@ -385,7 +382,6 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
     <h1 class="name disp" aria-label="Sameh Gaber"><span class="line" data-split>Sameh</span><span class="line" data-split>Gaber</span></h1>
     <div class="reel-wrap" aria-label="Recent work">
       <div class="reel" id="reel"></div>
-      <div class="playhead" aria-hidden="true"><span id="ph-tc">00:00:00:00</span></div>
     </div>
     <div class="hero-foot">
       <p class="role"><b>Senior video editor &amp; motion designer</b> in Cairo. Six years, <span class="hl" id="hl">1000+ videos</span> cut for brands, real estate, social and podcasts.</p>
@@ -574,10 +570,6 @@ const isYT=v=>!v.includes(":");
   const tc=i=>`00:${p2(Math.floor(i/3))}:${p2((i*17)%60)}:${p2((i*7)%25)}`;
   const card=(it,i)=>`<button class="rc" type="button" data-open="${it.id}" aria-label="${it.title}"><img src="${it.src}" alt="" loading="lazy" decoding="async"><span class="tc">${tc(i+1)}</span><span class="cap">${it.title}</span></button>`;
   el.innerHTML=strips.map((c,si)=>{const h=c.map((it,i)=>card(it,i+si*c.length)).join("");return `<div class="strip${si?" b":""}"><div class="track">${h}${h}</div></div>`}).join("");
-  const ph=document.getElementById("ph-tc"); if(!ph) return;
-  const t0=performance.now();
-  const tick=()=>{const f=Math.floor((performance.now()-t0)/40);ph.textContent=`00:${p2(Math.floor(f/1500)%60)}:${p2(Math.floor(f/25)%60)}:${p2(f%25)}`;requestAnimationFrame(tick)};
-  if(!matchMedia("(prefers-reduced-motion: reduce)").matches) tick();
 })();
 
 const embedOf=v=>v.startsWith("vimeo:")?`https://player.vimeo.com/video/${v.slice(6)}?autoplay=1&title=0&byline=0&portrait=0&color=C9F36A`
